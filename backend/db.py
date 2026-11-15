@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 
 import config
 
-log = logging.getLogger("geotrench.db")
+log = logging.getLogger("geotracker.db")
 
 FINDING_UPDATE_THROTTLE_SECONDS = 30.0
 

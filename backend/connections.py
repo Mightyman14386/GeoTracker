@@ -23,7 +23,7 @@ import quarantine_guards
 import scenarios
 from threats import classify
 
-log = logging.getLogger("geotrench.connections")
+log = logging.getLogger("geotracker.connections")
 
 MAX_CONNECTIONS = 150
 FIRST_SEEN_TTL_SECONDS = 60.0

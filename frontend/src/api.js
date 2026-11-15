@@ -30,3 +30,11 @@ export const getQuarantine=signal=>request("/api/quarantine/list",{signal});
 export const quarantineConnection=id=>request("/api/quarantine",{method:"POST",body:JSON.stringify({conn_id:id})});
 
 export const getIncidents=async signal=>validateIncidentSnapshot(await request("/api/incidents",{signal}));
+
+export const previewGeofence=(countryCode,signal)=>request("/api/geofence/preview?country_code="+encodeURIComponent(countryCode),{signal});
+export const getGeofenceState=signal=>request("/api/geofence/state",{signal});
+export const geofenceCountry=countryCode=>request("/api/geofence",{method:"POST",body:JSON.stringify({country_code:countryCode,confirm:true,scope:"observed"})});
+export const undoGeofence=countryCode=>request("/api/undo_geofence",{method:"POST",body:JSON.stringify({country_code:countryCode})});
+
+export const restoreQuarantined=id=>request("/api/quarantine/restore",{method:"POST",body:JSON.stringify({manifest_id:id})});
+export const deleteQuarantined=id=>request("/api/quarantine/delete",{method:"POST",body:JSON.stringify({manifest_id:id})});

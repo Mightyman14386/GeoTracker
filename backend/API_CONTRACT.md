@@ -1,4 +1,4 @@
-# Geo-Trench Backend API Contract
+# GeoTracker Backend API Contract
 
 For frontend developers. Everything you need is here; you shouldn't need to read the backend code.
 
@@ -6,14 +6,14 @@ For frontend developers. Everything you need is here; you shouldn't need to read
 
 ## 1. Running the backend
 
-From `Geo-Trench/backend` (the venv must exist; see `../TESTING.md`):
+From `GeoTracker/backend` (the venv must exist; see `../TESTING.md`):
 
 | Command | What it does |
 |---|---|
 | `python run.py` | Asks for Administrator (UAC prompt), then runs the server **hidden** in the background. Firewall actions are **real** if `ENFORCE_FIREWALL=true` in `backend/.env`. |
 | `python run.py --no-elevate` | Runs in the current terminal **without** admin. Everything works, but firewall actions are **dry runs** and some processes show as `unknown`. Use this for UI development. |
 | `python run.py --status` | Is it running, and in which mode? |
-| `python run.py --stop` | Clean stop. Removes every Geo-Trench firewall rule and ends open event streams. |
+| `python run.py --stop` | Clean stop. Removes every GeoTracker firewall rule and ends open event streams. |
 
 - **Base URL:** `http://127.0.0.1:8000`
 - **CORS:** only the origins in `CORS_ORIGINS` (backend `.env`) may call the API. Default: `http://localhost:5173,http://127.0.0.1:5173`.

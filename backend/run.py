@@ -1,4 +1,4 @@
-"""Geo-Trench launcher: runs the backend as Administrator, hidden (no console window).
+"""GeoTracker launcher: runs the backend as Administrator, hidden (no console window).
 
     python run.py                  # UAC prompt, then the server runs hidden in the background
     python run.py --status         # is it running? which mode?
@@ -120,7 +120,7 @@ def print_mode(host, port):
 
 def start_hidden(args):
     if is_up(args.host, args.port):
-        print(f"Geo-Trench is already running at http://{args.host}:{args.port}")
+        print(f"GeoTracker is already running at http://{args.host}:{args.port}")
         print_mode(args.host, args.port)
         return 0
 
@@ -148,7 +148,7 @@ def start_hidden(args):
     while time.time() < deadline:
         if is_up(args.host, args.port):
             print()
-            print(f"Geo-Trench running in the background at http://{args.host}:{args.port}")
+            print(f"GeoTracker running in the background at http://{args.host}:{args.port}")
             print_mode(args.host, args.port)
             print(f"  logs: {LOG_FILE}")
             print("  stop: python run.py --stop")
@@ -165,7 +165,7 @@ def start_hidden(args):
 def stop(args):
     pid = read_pid()
     if not is_up(args.host, args.port) and pid is None:
-        print("Geo-Trench is not running.")
+        print("GeoTracker is not running.")
         remove_quietly(STOP_FILE)
         return 0
 
@@ -197,11 +197,11 @@ def stop(args):
 
 def status(args):
     if is_up(args.host, args.port):
-        print(f"Geo-Trench is running at http://{args.host}:{args.port} (pid {read_pid() or 'unknown'})")
+        print(f"GeoTracker is running at http://{args.host}:{args.port} (pid {read_pid() or 'unknown'})")
         print_mode(args.host, args.port)
         print(f"  logs: {LOG_FILE}")
         return 0
-    print("Geo-Trench is not running.")
+    print("GeoTracker is not running.")
     if os.path.exists(PID_FILE):
         print("  (stale PID file found; it will be replaced on next start)")
     return 1
@@ -266,14 +266,14 @@ def run_foreground(args):
     admin = is_admin()
     if IS_WINDOWS:
         try:
-            ctypes.windll.kernel32.SetConsoleTitleW("Geo-Trench (ADMIN)" if admin else "Geo-Trench (NOT ELEVATED)")
+            ctypes.windll.kernel32.SetConsoleTitleW("GeoTracker (ADMIN)" if admin else "GeoTracker (NOT ELEVATED)")
         except Exception:
             pass
 
     code = 0
     try:
         import uvicorn
-        print(f"Starting Geo-Trench on http://{args.host}:{args.port} (admin: {admin})")
+        print(f"Starting GeoTracker on http://{args.host}:{args.port} (admin: {admin})")
         uvicorn.run("server:app", host=args.host, port=args.port, reload=args.reload)
     except KeyboardInterrupt:
         pass
@@ -292,7 +292,7 @@ def run_foreground(args):
 # ---------- entry ----------
 
 def main():
-    p = argparse.ArgumentParser(description="Start the Geo-Trench backend.")
+    p = argparse.ArgumentParser(description="Start the GeoTracker backend.")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--stop", action="store_true", help="stop the background server cleanly")

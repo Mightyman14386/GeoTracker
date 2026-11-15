@@ -1,4 +1,4 @@
-"""Geo-Trench backend. Source of truth for all security decisions."""
+"""GeoTracker backend. Source of truth for all security decisions."""
 import asyncio
 import atexit
 import ctypes
@@ -23,7 +23,7 @@ import quarantine
 import scenarios
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
-log = logging.getLogger("geotrench")
+log = logging.getLogger("geotracker")
 
 
 def is_admin() -> bool:
@@ -136,7 +136,7 @@ async def lifespan(app: FastAPI):
 
     _install_console_handler()
     atexit.register(geofence.atexit_sweep)  # last resort: firewall rules only
-    log.info("Exit cleanup armed: GeoTrench firewall rules are removed when the server stops")
+    log.info("Exit cleanup armed: GeoTracker firewall rules are removed when the server stops")
 
     databricks_export.start()  # no-op unless DATABRICKS_EXPORT_ENABLED
     sync_task = asyncio.create_task(_geofence_sync_loop())
@@ -168,7 +168,7 @@ async def lifespan(app: FastAPI):
         geo.close()
 
 
-app = FastAPI(title="Geo-Trench", lifespan=lifespan)
+app = FastAPI(title="GeoTracker", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

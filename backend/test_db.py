@@ -10,7 +10,7 @@ from pathlib import Path
 
 import db
 
-TMP_DIR = Path(tempfile.mkdtemp(prefix="geotrench_test_"))
+TMP_DIR = Path(tempfile.mkdtemp(prefix="geotracker_test_"))
 results = []
 
 

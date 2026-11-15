@@ -18,9 +18,9 @@ export default function OpNarration({match}) {
   }
   const end = op.ended;
   const icon = s => s === "ok" ? "✓" : s === "failed" ? "✕" : "…";
-  return <section ref={box} className="op-narration" aria-live="polite" aria-label="What Geo-Trench is doing">
+  return <section ref={box} className="op-narration" aria-live="polite" aria-label="What GeoTracker is doing">
     <div className="op-head">
-      <span>{end ? "WHAT GEO-TRENCH DID" : "WHAT GEO-TRENCH IS DOING"}</span>
+      <span>{end ? "WHAT GeoTracker DID" : "WHAT GeoTracker IS DOING"}</span>
       <strong>{KIND_LABEL[op.kind] || op.kind}</strong>
       {op.is_simulated && <span className="tag simulated">Simulated</span>}
       {end?.elapsed_ms != null && <span className="op-time">{Math.round(end.elapsed_ms)} ms</span>}

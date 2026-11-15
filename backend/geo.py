@@ -9,7 +9,7 @@ from functools import lru_cache
 
 import config
 
-log = logging.getLogger("geotrench.geo")
+log = logging.getLogger("geotracker.geo")
 
 _city_reader = None
 _asn_reader = None

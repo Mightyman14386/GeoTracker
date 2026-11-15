@@ -86,7 +86,7 @@ try:
     check("build_create: outbound block, any profile, enabled",
           all(s in create for s in ("-Direction Outbound", "-Action Block", "-Profile Any", "-Enabled True")), True)
     check("build_create: quoted IP array", "-RemoteAddress @('1.0.0.5','2606:4700::1')" in create, True)
-    check("build_create: description", "-Description 'Geo-Trench geofence (auto-expires)'" in create, True)
+    check("build_create: description", "-Description 'GeoTracker geofence (auto-expires)'" in create, True)
     check("build_update: Set-NetFirewallRule with array",
           fw.build_update("DE", ["1.0.0.5"]), "Set-NetFirewallRule -Name 'GeoTrench-DE' -RemoteAddress @('1.0.0.5')")
     check("build_remove: Remove-NetFirewallRule",

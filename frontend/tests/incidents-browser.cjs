@@ -18,6 +18,7 @@ const {chromium}=require("playwright");
  await page.route("http://127.0.0.1:8000/**",async route=>{
   const pathname=new URL(route.request().url()).pathname;
   const reply=(body,status=200)=>route.fulfill({status,contentType:"application/json",body:JSON.stringify(body)});
+  if(pathname==="/api/events/stream")return route.fulfill({status:200,contentType:"text/event-stream",body:": connected\n\n"});
   if(pathname==="/api/health")return reply({status:"ok"});
   if(pathname!=="/api/incidents")throw new Error("Unexpected endpoint in incident view: "+pathname);
   if(scenario==="error")return reply({state:"error",fetched_at:null,message:"Could not load Databricks incidents."},503);

@@ -1,4 +1,4 @@
-"""Windows Firewall core for Geo-Trench geofencing. No endpoints here.
+"""Windows Firewall core for GeoTracker geofencing. No endpoints here.
 
 Safety model:
 - Only outbound Block rules named GeoTrench-<CC> in group GeoTrench are ever created, changed, or removed.
@@ -24,7 +24,7 @@ from urllib.parse import urlparse
 
 import config
 
-log = logging.getLogger("geotrench.firewall")
+log = logging.getLogger("geotracker.firewall")
 
 NEVER_BLOCK_TTL_SECONDS = 300
 PS_TIMEOUT_SECONDS = 15
@@ -32,7 +32,7 @@ DISPLAY_MAX_IPS = 10
 DISPLAY_MAX_RANGES = 5
 PS_INLINE_MAX_CHARS = 8000
 PS_TMP_DIR = Path(r"C:\GeoTrench\tmp")
-RULE_DESCRIPTION = "Geo-Trench geofence (auto-expires)"
+RULE_DESCRIPTION = "GeoTracker geofence (auto-expires)"
 
 _CC_RE = re.compile(r"^[A-Z]{2}$")
 _RULE_CC_RE = re.compile(r"^([A-Z]{2})(?:-\d{2,})?$")
@@ -87,7 +87,7 @@ def _run_ps(script, timeout=PS_TIMEOUT_SECONDS):
     try:
         if len(script or "") > PS_INLINE_MAX_CHARS:
             PS_TMP_DIR.mkdir(parents=True, exist_ok=True)
-            tmp_path = PS_TMP_DIR / f"geotrench_{uuid.uuid4().hex}.ps1"
+            tmp_path = PS_TMP_DIR / f"geotracker_{uuid.uuid4().hex}.ps1"
             tmp_path.write_text(script, encoding="utf-8")
             proc = _invoke_ps_args(["-File", str(tmp_path)], timeout=timeout)
         else:
@@ -562,7 +562,7 @@ def _parse_rules_json(text):
 
 
 def get_rules():
-    """Existing Geo-Trench rules (admin only, any mode). [] on errors."""
+    """Existing GeoTracker rules (admin only, any mode). [] on errors."""
     if not is_admin():
         return []
     try:

@@ -20,7 +20,7 @@ import geo
 import incidents
 import scenarios
 
-log = logging.getLogger("geotrench.databricks_export")
+log = logging.getLogger("geotracker.databricks_export")
 
 TABLE_COLUMNS = incidents.COLUMNS  # latitude_src, longitude_src, latitude_dest, longitude_dest, severity, description, ip
 BATCH_SIZE = 50

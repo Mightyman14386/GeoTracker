@@ -27,7 +27,7 @@ import firewall
 import geo
 import geo_ranges
 
-log = logging.getLogger("geotrench.geofence")
+log = logging.getLogger("geotracker.geofence")
 
 _lock = threading.RLock()
 # In-memory view of active blocks:

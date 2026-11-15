@@ -1,12 +1,12 @@
-# Geo-Trench Frontend
+# GeoTracker Frontend
 
-React + Vite frontend for Geo-Trench. It only renders data and sends requests; the backend
+React + Vite frontend for GeoTracker. It only renders data and sends requests; the backend
 (`../backend`) makes every security decision.
 
 ## Run
 
 ```powershell
-cd Geo-Trench\frontend
+cd GeoTracker\frontend
 npm install        # first time only
 npm run dev
 ```

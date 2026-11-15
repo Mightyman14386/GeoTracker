@@ -179,7 +179,7 @@ with tempfile.TemporaryDirectory() as d:
 # Temp DB + temp folders; QUARANTINE_DIR is patched, so the real C:\GeoTrench is never touched.
 import db
 
-RESTORE_ROOT = tempfile.mkdtemp(prefix="geotrench_restore_")
+RESTORE_ROOT = tempfile.mkdtemp(prefix="geotracker_restore_")
 TQ = os.path.join(RESTORE_ROOT, "quarantine")
 HOME = os.path.join(RESTORE_ROOT, "home")
 OUTSIDE = os.path.join(RESTORE_ROOT, "outside")

@@ -80,7 +80,7 @@ export default function GeofencePanel({country,demo,connections,onClose,onChange
 
     {!blocked&&<div className="geofence-learn">
      <strong>How a geofence works</strong>
-     <p>Geo-Trench blocks the <b>servers located in {name}</b> that your apps have talked to, right now or in the last 15 minutes, and keeps adding new ones within seconds as they appear.</p>
+     <p>GeoTracker blocks the <b>servers located in {name}</b> that your apps have talked to, right now or in the last 15 minutes, and keeps adding new ones within seconds as they appear.</p>
      <p>It blocks <b>servers by location, not websites by country</b>. A “.in” or “.cn” site can still load if its pages come from servers somewhere else, like a CDN in the US or Hong Kong.</p>
     </div>}
 

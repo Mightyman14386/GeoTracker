@@ -17,7 +17,7 @@ from pathlib import Path
 import config
 import firewall
 
-log = logging.getLogger("geotrench.geo_ranges")
+log = logging.getLogger("geotracker.geo_ranges")
 
 CACHE_DIR: Path = config.BACKEND_DIR / "data"
 

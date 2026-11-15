@@ -22,7 +22,7 @@ import db
 import events
 import quarantine_guards
 
-log = logging.getLogger("geotrench.quarantine")
+log = logging.getLogger("geotracker.quarantine")
 
 LOCK_TIMEOUT_SECONDS = 10.0
 _lock = threading.Lock()

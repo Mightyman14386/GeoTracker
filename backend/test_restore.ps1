@@ -1,5 +1,5 @@
 <#
-  test_restore.ps1 - Geo-Trench step 7E verification (quarantine restore)
+  test_restore.ps1 - GeoTracker step 7E verification (quarantine restore)
 
   Put this file in backend\ next to reset_test_agent.ps1.
   The backend must already be running (admin terminal) with the 7E changes applied.

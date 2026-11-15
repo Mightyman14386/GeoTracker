@@ -158,7 +158,7 @@ with mock.patch.object(dx, "_client", fake_client(table)):
 check("insert: rows already in the table counted as duplicates_skipped", dx._state["duplicates_skipped"], 1)
 
 # ------------------------------------------------------------ reconcile against a temp DB
-TMP = tempfile.mkdtemp(prefix="geotrench_export_")
+TMP = tempfile.mkdtemp(prefix="geotracker_export_")
 LOCATED = {"lat": 22.5431, "lng": 114.0579, "country_code": "CN", "country_name": "China", "city": "Shenzhen"}
 
 

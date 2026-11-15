@@ -1,4 +1,4 @@
-# Starts the Geo-Trench backend in an elevated (Administrator) PowerShell window.
+# Starts the GeoTracker backend in an elevated (Administrator) PowerShell window.
 # Usage: right-click > "Run with PowerShell", or:  powershell -ExecutionPolicy Bypass -File .\start_admin.ps1
 # Windows shows a UAC prompt; click Yes. Nothing here bypasses UAC.
 
@@ -34,6 +34,6 @@ if ($inUse) {
 }
 
 Set-Location $backend
-$Host.UI.RawUI.WindowTitle = "Geo-Trench backend (Administrator)"
-Write-Host "Starting Geo-Trench backend as Administrator on http://127.0.0.1:$port ..." -ForegroundColor Green
+$Host.UI.RawUI.WindowTitle = "GeoTracker backend (Administrator)"
+Write-Host "Starting GeoTracker backend as Administrator on http://127.0.0.1:$port ..." -ForegroundColor Green
 & $python -m uvicorn server:app --host 127.0.0.1 --port $port

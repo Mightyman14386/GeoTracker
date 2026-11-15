@@ -68,7 +68,7 @@ def fake_remove(cc):
 
 
 REAL_RESET_TCP = firewall.reset_tcp_connections  # captured before patching; tested with SetTcpEntry mocked
-TMP = tempfile.mkdtemp(prefix="geotrench_geofence_")
+TMP = tempfile.mkdtemp(prefix="geotracker_geofence_")
 patches = [
     mock.patch.object(firewall, "_run_ps", _no_powershell),
     mock.patch.object(firewall, "is_admin", lambda: False),

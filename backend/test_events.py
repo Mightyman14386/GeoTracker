@@ -131,7 +131,7 @@ check("stream: exits on client disconnect", True, True)
 
 # ------------------------------------------------------------ live ops from quarantine (mocked lookups)
 events._reset_for_tests()
-TMP = tempfile.mkdtemp(prefix="geotrench_events_")
+TMP = tempfile.mkdtemp(prefix="geotracker_events_")
 try:
     db.init_db(os.path.join(TMP, "events.db"))
     protected_rec = {"id": "aaaaaaaaaaaa", "pid": -1004, "process_name": "rundll32.exe",

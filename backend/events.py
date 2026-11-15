@@ -21,7 +21,7 @@ import time
 from collections import OrderedDict, deque
 from datetime import datetime, timezone
 
-log = logging.getLogger("geotrench.events")
+log = logging.getLogger("geotracker.events")
 
 MAX_EVENTS = 500
 MAX_OPS = 500

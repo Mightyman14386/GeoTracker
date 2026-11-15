@@ -1,5 +1,5 @@
 {
-  "name": "geo-trench-frontend",
+  "name": "geotracker-frontend",
   "private": true,
   "version": "0.0.1",
   "type": "module",
@@ -14,6 +14,7 @@
     "@fontsource/dm-sans": "5.3.0",
     "@fontsource/space-grotesk": "5.3.0",
     "d3-geo": "3.1.2",
+    "i18n-iso-countries": "^7.14.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "topojson-client": "3.1.0",

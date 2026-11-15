@@ -1,4 +1,4 @@
-# Testing Geo-Trench
+# Testing GeoTracker
 
 How to set up the backend on a fresh Windows machine and verify every feature built so far.
 All commands are **PowerShell**. Nothing here modifies your firewall or files: the planted
@@ -20,7 +20,7 @@ threats are simulated, and firewall enforcement is off by default (`ENFORCE_FIRE
 ### Getting the MaxMind files
 1. Create a free account at <https://www.maxmind.com/en/geolite2/signup>.
 2. Download **GeoLite2 City** and **GeoLite2 ASN** (the `.mmdb` format, `.tar.gz` archives).
-3. Extract and copy both `.mmdb` files into `Geo-Trench/backend/data/`.
+3. Extract and copy both `.mmdb` files into `GeoTracker/backend/data/`.
 
 These files are licensed by MaxMind and are git-ignored. Do not commit them.
 
@@ -31,7 +31,7 @@ These files are licensed by MaxMind and are git-ignored. Do not commit them.
 From the repo root:
 
 ```powershell
-cd Geo-Trench\backend
+cd GeoTracker\backend
 py -3 -m venv venv
 .\venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -56,7 +56,7 @@ If `Activate.ps1` is blocked: `Set-ExecutionPolicy -Scope Process -ExecutionPoli
 
 ## 3. Unit tests (no server needed)
 
-Run from `Geo-Trench\backend` with the venv active:
+Run from `GeoTracker\backend` with the venv active:
 
 ```powershell
 python test_threats.py
@@ -80,7 +80,7 @@ Use a terminal opened with **Run as Administrator** for the full picture (non-ad
 some processes show as `unknown`).
 
 ```powershell
-cd Geo-Trench\backend
+cd GeoTracker\backend
 .\venv\Scripts\Activate.ps1
 python -m uvicorn server:app --port 8000
 ```
